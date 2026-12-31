@@ -3,6 +3,21 @@
 Reproducibility package for "CaliFuse: Calibrate-then-Fuse Change Detection over Heterogeneous Distributed Data Streams".
 `supplement.pdf` holds the choices fixed before evaluation, all protocol variants and implementation details.
 
+## Section S8 reproducibility
+
+Download and extract [CaliFuse.zip](https://github.com/pengchenchen99-ctrl/CaliFuse/raw/refs/heads/main/CaliFuse.zip). Run commands from the extracted CaliFuse directory.
+The six experiment groups are archived in `rev_peer_review_results.json` (exp1, exp2a, exp2b, exp3, exp4, exp5). The seventh check compares one- and two-round protocols in `rev_proto_demean_results.json`. Both files are in `distributed_pilot/vldb2027/rev`.
+
+To rerun on Linux with GCC, use a working copy because these scripts write to the archived result paths.
+
+```bash
+pip install -r requirements.txt
+cd distributed_pilot/vldb2027/rev
+gcc -O3 -ffp-contract=off -shared -fPIC scale_kernel.c -o scale_kernel.so -lm
+python rev_peer_review.py all
+python rev_proto_demean.py
+```
+
 ## Quick check (no data download; about 5 minutes on two cores, almost all of it the last line)
 
 ```
